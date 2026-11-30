@@ -1,0 +1,5 @@
+endpoint,p50_ms,p95_ms,error_rate_percent
+search,120,340,0.4
+chat,900,2100,1.1
+upload,600,1500,0.2
+graph,80,210,0.0

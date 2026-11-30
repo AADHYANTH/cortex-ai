@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.git
+.github
+backend
+docs
+.mlai
+.env
+.env.*
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo
+*.md

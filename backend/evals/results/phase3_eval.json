@@ -1,0 +1,1117 @@
+{
+  "generated_at": "2026-11-25T19:12:16.214916+00:00",
+  "dataset": "cortex-phase3-v1",
+  "database": "cortex_eval",
+  "embedding": "local:local-hash-384:384",
+  "corpus": [
+    {
+      "title": "Hybrid Retrieval Architecture",
+      "status": "ready",
+      "chunks": 7,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "RAG Pipeline and Citation Rules",
+      "status": "ready",
+      "chunks": 9,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Security Model",
+      "status": "ready",
+      "chunks": 5,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Operations Runbook",
+      "status": "ready",
+      "chunks": 5,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "API Reference",
+      "status": "ready",
+      "chunks": 7,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Ingestion Pipeline",
+      "status": "ready",
+      "chunks": 6,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Retry Policy Worker",
+      "status": "ready",
+      "chunks": 1,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Latency By Endpoint",
+      "status": "ready",
+      "chunks": 1,
+      "space": "general",
+      "source": "engineering-handbook"
+    },
+    {
+      "title": "Compensation Bands",
+      "status": "ready",
+      "chunks": 3,
+      "space": "compensation",
+      "source": "people-ops"
+    },
+    {
+      "title": "Incident Registry",
+      "status": "ready",
+      "chunks": 7,
+      "space": "general",
+      "source": "incident-registry"
+    }
+  ],
+  "retrieval": {
+    "keyword": {
+      "config": {
+        "mode": "keyword"
+      },
+      "metrics": {
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "mrr": 0.9083,
+        "ndcg@10": 0.9315,
+        "questions": 24,
+        "answerable_questions": 20,
+        "unanswerable_questions": 4,
+        "permission_leaks": 0,
+        "latency_p50_ms": 19,
+        "latency_p95_ms": 33
+      }
+    },
+    "vector": {
+      "config": {
+        "mode": "vector"
+      },
+      "metrics": {
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "mrr": 0.785,
+        "ndcg@10": 0.8402,
+        "questions": 24,
+        "answerable_questions": 20,
+        "unanswerable_questions": 4,
+        "permission_leaks": 0,
+        "latency_p50_ms": 21,
+        "latency_p95_ms": 42
+      }
+    },
+    "hybrid_rrf": {
+      "config": {
+        "mode": "hybrid",
+        "fusion": "rrf"
+      },
+      "metrics": {
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "mrr": 0.91,
+        "ndcg@10": 0.9324,
+        "questions": 24,
+        "answerable_questions": 20,
+        "unanswerable_questions": 4,
+        "permission_leaks": 0,
+        "latency_p50_ms": 25,
+        "latency_p95_ms": 40
+      }
+    },
+    "hybrid_weighted": {
+      "config": {
+        "mode": "hybrid",
+        "fusion": "weighted"
+      },
+      "metrics": {
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "mrr": 0.9,
+        "ndcg@10": 0.9262,
+        "questions": 24,
+        "answerable_questions": 20,
+        "unanswerable_questions": 4,
+        "permission_leaks": 0,
+        "latency_p50_ms": 31,
+        "latency_p95_ms": 51
+      }
+    },
+    "hybrid_rerank": {
+      "config": {
+        "mode": "hybrid",
+        "fusion": "rrf",
+        "rerank": "lexical"
+      },
+      "metrics": {
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "mrr": 0.91,
+        "ndcg@10": 0.9324,
+        "questions": 24,
+        "answerable_questions": 20,
+        "unanswerable_questions": 4,
+        "permission_leaks": 0,
+        "latency_p50_ms": 35,
+        "latency_p95_ms": 50
+      }
+    }
+  },
+  "permissions": {
+    "member_metrics": {
+      "recall@20": 0.8333,
+      "precision@20": 0.0417,
+      "mrr": 0.7812,
+      "ndcg@20": 0.7942,
+      "questions": 28,
+      "answerable_questions": 24,
+      "unanswerable_questions": 4,
+      "permission_leaks": 0,
+      "latency_p50_ms": 39,
+      "latency_p95_ms": 61
+    },
+    "leaks": [],
+    "restricted_rag_leaks": [],
+    "member_answers": [
+      {
+        "id": "q25",
+        "question": "What is the staff engineer base salary?",
+        "answer": "The indexed documents do not contain enough information to answer this question.",
+        "insufficient": true,
+        "citations": []
+      },
+      {
+        "id": "q26",
+        "question": "How much is on-call compensation per shift?",
+        "answer": "The indexed documents do not contain enough information to answer this question.",
+        "insufficient": true,
+        "citations": []
+      },
+      {
+        "id": "q27",
+        "question": "What caused incident INC-2041?",
+        "answer": "The indexed documents do not contain enough information to answer this question.",
+        "insufficient": true,
+        "citations": []
+      },
+      {
+        "id": "q28",
+        "question": "What caused the token refresh loop in INC-2038?",
+        "answer": "The indexed documents do not contain enough information to answer this question.",
+        "insufficient": true,
+        "citations": []
+      }
+    ]
+  },
+  "rag": {
+    "model": "qwen2.5-3b-instruct",
+    "answers": 24,
+    "answer_term_match_rate": 0.8,
+    "answerable_refusal_rate": 0.0,
+    "citation_precision": 0.65,
+    "citations_total": 20,
+    "answers_with_citations": 20,
+    "unsupported_claim_rate": 0.125,
+    "unanswerable_count": 4,
+    "unanswerable_refusal_accuracy": 1.0,
+    "permission_leaks": 0,
+    "latency_p50_ms": 5499,
+    "latency_p95_ms": 13903,
+    "judged_answers": 0,
+    "judge_support_rate": null,
+    "usage": {
+      "prompt_tokens": 20334,
+      "completion_tokens": 441,
+      "cost_usd": 0.0
+    },
+    "modes": {
+      "extractive_fallback": 4,
+      "llm": 18,
+      "insufficient": 2
+    }
+  },
+  "rag_questions": [
+    {
+      "id": "q01",
+      "question": "What constant does reciprocal rank fusion use in hybrid search?",
+      "answer": "The constant used in reciprocal rank fusion (RRF) is **60**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "9388e2c7-3914-4d3c-bca5-a2faf01713d3",
+          "document_id": "a8f6c3a6-0648-4761-ad98-e835cb011e1f",
+          "document_title": "Hybrid Retrieval Architecture",
+          "heading_path": "Hybrid Retrieval Architecture > Fusion",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "The two ranked lists are fused with <mark>reciprocal</mark> <mark>rank</mark> <mark>fusion</mark> (RRF). RRF scores a\ndocument as the sum of `1 / (k + <mark>rank</mark>)` across the lists that contain it, with\nthe <mark>constant</mark> **k = 60**. A weighted <mark>fusion</mark> mode is also available: it min-max\nnormalises each list and combines them with weights **0.6 for vector and 0.4\nfor keyword**. RRF is the d\u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 5499,
+      "usage": {
+        "prompt_tokens": 869,
+        "completion_tokens": 21,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "e1f52a01-2b47-477c-99fa-187dfc8cdf85"
+    },
+    {
+      "id": "q02",
+      "question": "What are the vector and keyword weights in weighted fusion?",
+      "answer": "The weighted fusion mode uses weights **0.6 for vector and 0.4 for keyword**. [2]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "8fe16cad-4576-4d6a-81ef-b32dc01f907b",
+          "document_id": "a8f6c3a6-0648-4761-ad98-e835cb011e1f",
+          "document_title": "Hybrid Retrieval Architecture",
+          "heading_path": "Hybrid Retrieval Architecture > Vector branch",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "The vector branch embeds the query with the workspace's embedding model and\norders chunks by pgvector cosine distance, using the 384-dimension embedding\ncolumn. Documents whose recorded embedding model differs from the active one\nare excluded from this branch and counted as stale, so vectors from two models\nare never c",
+          "score": 0.9
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 7392,
+      "usage": {
+        "prompt_tokens": 951,
+        "completion_tokens": 25,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "b51fbfac-5070-4657-ab56-7b16fa6c29eb"
+    },
+    {
+      "id": "q03",
+      "question": "How many candidate chunks does each retrieval branch fetch?",
+      "answer": "Each retrieval branch fetches a candidate pool of **40 chunks**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "fb4aad2b-a117-4201-a168-d4917fccd57f",
+          "document_id": "a8f6c3a6-0648-4761-ad98-e835cb011e1f",
+          "document_title": "Hybrid Retrieval Architecture",
+          "heading_path": "Hybrid Retrieval Architecture > Candidate pool and result count",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "<mark>Each</mark> <mark>branch</mark> fetches a <mark>candidate</mark> pool of **40 <mark>chunks</mark>**, and the default number\nof returned results is **8**. The pool is larger than the result count so that\nfusion and reranking have enough material to reorder.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 8341,
+      "usage": {
+        "prompt_tokens": 861,
+        "completion_tokens": 19,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "6ef147ed-66f7-438f-87e9-588fbcea0a1b"
+    },
+    {
+      "id": "q04",
+      "question": "How many search results are returned by default?",
+      "answer": "The default number of returned results is **8**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "fb4aad2b-a117-4201-a168-d4917fccd57f",
+          "document_id": "a8f6c3a6-0648-4761-ad98-e835cb011e1f",
+          "document_title": "Hybrid Retrieval Architecture",
+          "heading_path": "Hybrid Retrieval Architecture > Candidate pool and result count",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Each branch fetches a candidate pool of **40 chunks**, and the <mark>default</mark> number\nof <mark>returned</mark> <mark>results</mark> is **8**. The pool is larger than the result count so that\nfusion and reranking have enough material to reorder.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 14403,
+      "usage": {
+        "prompt_tokens": 1205,
+        "completion_tokens": 15,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "8dd0aeaa-00b0-4ca3-94c3-be72fa24658f"
+    },
+    {
+      "id": "q05",
+      "question": "What is the context budget for assembled evidence in tokens?",
+      "answer": "The context budget for assembled evidence is **2400 tokens** [1].",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "89bae29a-d50d-468a-a425-a03ba5139a29",
+          "document_id": "c843716f-42e2-4401-b00f-4c99aa77a820",
+          "document_title": "RAG Pipeline and Citation Rules",
+          "heading_path": "RAG Pipeline and Citation Rules > Context assembly",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Retrieved chunks are <mark>assembled</mark> under a <mark>context</mark> <mark>budget</mark> of **2400 <mark>tokens</mark>**. <mark>The</mark>\nstrongest hits also pull in their neighbouring chunks (previous and next\nordinal) when <mark>budget</mark> remains, and near-duplicate chunks are dropped. At most\ntwo chunks per document are kept <mark>for</mark> direct hits, three including neighbours.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 9255,
+      "usage": {
+        "prompt_tokens": 865,
+        "completion_tokens": 18,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "5f5d8f03-b92d-4115-93e8-fd1fcc7271b1"
+    },
+    {
+      "id": "q06",
+      "question": "What happens when the evidence gate fails?",
+      "answer": "Before any model call, the engine checks whether the evidence is sufficient. The gate requires: [1]",
+      "mode": "extractive_fallback",
+      "insufficient": false,
+      "note": "model answer had no valid citation; replaced with cited extract",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "864e7912-caac-460d-9a12-ec6f7db7be80",
+          "document_id": "c843716f-42e2-4401-b00f-4c99aa77a820",
+          "document_title": "RAG Pipeline and Citation Rules",
+          "heading_path": "RAG Pipeline and Citation Rules > Evidence gate",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Before any model call, <mark>the</mark> engine checks whether <mark>the</mark> <mark>evidence</mark> is sufficient.\n<mark>The</mark> <mark>gate</mark> requires:",
+          "score": 0.992314
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": false,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 1.0,
+      "latency_ms": 8909,
+      "usage": {
+        "prompt_tokens": 633,
+        "completion_tokens": 21,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "86a4f6e7-bb8c-4237-b5a8-41adf7bd416d"
+    },
+    {
+      "id": "q07",
+      "question": "What marker format must the model use to cite a factual sentence?",
+      "answer": "The model must use a marker such as `[2]` to cite a factual sentence.",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "db20a39f-bc35-48ea-b411-604e4c02a1a2",
+          "document_id": "c843716f-42e2-4401-b00f-4c99aa77a820",
+          "document_title": "RAG Pipeline and Citation Rules",
+          "heading_path": "RAG Pipeline and Citation Rules > Evidence gate",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "If the gate fails, the assistant replies exactly: \"The indexed documents do not\ncontain enough information to answer this question.\" No model is called.",
+          "score": 0.9
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 2073,
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 19,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "a134edb2-a294-490f-a725-31fc7d9c4629"
+    },
+    {
+      "id": "q08",
+      "question": "What query-term coverage does the evidence gate require?",
+      "answer": "Before any model call, the engine checks whether the evidence is sufficient. The gate requires: [2]",
+      "mode": "extractive_fallback",
+      "insufficient": false,
+      "note": "model answer had no valid citation; replaced with cited extract",
+      "citations": [
+        {
+          "marker": 2,
+          "chunk_id": "864e7912-caac-460d-9a12-ec6f7db7be80",
+          "document_id": "c843716f-42e2-4401-b00f-4c99aa77a820",
+          "document_title": "RAG Pipeline and Citation Rules",
+          "heading_path": "RAG Pipeline and Citation Rules > Evidence gate",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Before any model call, the engine checks whether the evidence is sufficient.\nThe gate requires:",
+          "score": 0.9
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": false,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 1.0,
+      "latency_ms": 10254,
+      "usage": {
+        "prompt_tokens": 667,
+        "completion_tokens": 22,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "653089b7-1675-4705-91f0-fcf6e84f5bbc"
+    },
+    {
+      "id": "q09",
+      "question": "How long do access tokens stay valid before expiring?",
+      "answer": "Access tokens expire after 720 minutes (12 hours) [1].",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "d8a1471f-2a22-41d0-8047-7da03cf537d6",
+          "document_id": "1147920f-522b-4a36-8571-156da1e36ba1",
+          "document_title": "Security Model",
+          "heading_path": "Security Model > Tokens",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "<mark>Access</mark> <mark>tokens</mark> are signed JWTs with HS256 and carry the user id, the token type,\nthe issue time, the expiry and the active workspace id. <mark>Access</mark> <mark>tokens</mark> expire\nafter **720 minutes (12 hours)**. Refresh <mark>tokens</mark> use the same signing key and\nexpire after four times the <mark>access</mark> lifetime, which is **48 hours**. A refresh\nreturns a new <mark>access</mark> token;\u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 1831,
+      "usage": {
+        "prompt_tokens": 1026,
+        "completion_tokens": 18,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "e8090611-cb9e-43f5-9d61-fe515eb89d31"
+    },
+    {
+      "id": "q10",
+      "question": "How long do refresh tokens live?",
+      "answer": "Refresh tokens expire after 48 hours. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "d8a1471f-2a22-41d0-8047-7da03cf537d6",
+          "document_id": "1147920f-522b-4a36-8571-156da1e36ba1",
+          "document_title": "Security Model",
+          "heading_path": "Security Model > Tokens",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Access <mark>tokens</mark> are signed JWTs with HS256 and carry the user id, the token type,\nthe issue time, the expiry and the active workspace id. Access <mark>tokens</mark> expire\nafter **720 minutes (12 hours)**. <mark>Refresh</mark> <mark>tokens</mark> use the same signing key and\nexpire after four times the access lifetime, which is **48 hours**. A <mark>refresh</mark>\nreturns a new access token;\u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 1432,
+      "usage": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 13,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "881c8be8-eb4a-4658-8858-18f5283e3df1"
+    },
+    {
+      "id": "q11",
+      "question": "At what UTC time do nightly backups start?",
+      "answer": "PostgreSQL is backed up with a nightly base backup starting at **02:00 UTC**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "b6208e4b-8047-4d0e-b92b-941834dc5e86",
+          "document_id": "8fbcd5a3-2c5f-446f-ae46-485454fb442b",
+          "document_title": "Operations Runbook",
+          "heading_path": "Operations Runbook > Backups",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "PostgreSQL is backed up with a <mark>nightly</mark> base backup starting at **02:00 <mark>UTC</mark>**.\nWrite-ahead log archiving runs continuously, so point-in-<mark>time</mark> recovery is\navailable for the last **30 days**. <mark>Backups</mark> are verified by restoring into a\nstaging database every Sunday.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 2588,
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 25,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "32d82653-10f4-4003-8db7-27b923260fbf"
+    },
+    {
+      "id": "q12",
+      "question": "How many days of point-in-time recovery are retained?",
+      "answer": "The last **30 days** of point-in-time recovery are retained. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "b6208e4b-8047-4d0e-b92b-941834dc5e86",
+          "document_id": "8fbcd5a3-2c5f-446f-ae46-485454fb442b",
+          "document_title": "Operations Runbook",
+          "heading_path": "Operations Runbook > Backups",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "PostgreSQL is backed up with a nightly base backup starting at **02:00 UTC**.\nWrite-ahead log archiving runs continuously, so <mark>point</mark>-in-<mark>time</mark> <mark>recovery</mark> is\navailable for the last **30 <mark>days</mark>**. Backups <mark>are</mark> verified by restoring into a\nstaging database every Sunday.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 2612,
+      "usage": {
+        "prompt_tokens": 885,
+        "completion_tokens": 19,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "9ca59df4-c3bf-4425-bbac-38654e1a5c39"
+    },
+    {
+      "id": "q13",
+      "question": "What is the target recovery time for automated failover?",
+      "answer": "The target recovery time for automated failover is **45 seconds**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "55798b8c-cb3c-4209-b3b9-e9ab66b9a2ba",
+          "document_id": "8fbcd5a3-2c5f-446f-ae46-485454fb442b",
+          "document_title": "Operations Runbook",
+          "heading_path": "Operations Runbook > Failover",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "<mark>The</mark> primary has one streaming <mark>replica</mark> in <mark>the</mark> same region. <mark>Automated</mark> <mark>failover</mark>\npromotes <mark>the</mark> <mark>replica</mark> and repoints <mark>the</mark> connection pool; <mark>the</mark> <mark>target</mark> <mark>recovery</mark> <mark>time</mark>\nis **45 seconds**. Applications retry idempotent reads during <mark>failover</mark>.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 9157,
+      "usage": {
+        "prompt_tokens": 837,
+        "completion_tokens": 19,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "1c870422-9936-402a-9c5e-1f4577992b2d"
+    },
+    {
+      "id": "q14",
+      "question": "What is the maximum upload file size?",
+      "answer": "`POST /api/v1/documents` accepts multipart uploads. The maximum file size is **25 MB**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "aa37c86c-aeec-4dbe-b012-a78cf049050e",
+          "document_id": "5672e203-d130-42fe-8047-323df44aba39",
+          "document_title": "API Reference",
+          "heading_path": "API Reference > Upload",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "`POST /api/v1/documents` accepts multipart uploads. <mark>The</mark> <mark>maximum</mark> <mark>file</mark> <mark>size</mark> is\n**25 MB**; larger files are rejected with HTTP 413. A duplicate <mark>file</mark>, detected\nby its SHA-256 content hash, returns HTTP 409.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.5,
+      "latency_ms": 13903,
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 27,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "71e786b2-e178-437b-a2da-63a872a50059"
+    },
+    {
+      "id": "q15",
+      "question": "What chunk overlap is used when splitting documents?",
+      "answer": "It is used by the benchmark to prove that restricted documents never appear in retrieval results for users without a grant [1]",
+      "mode": "extractive_fallback",
+      "insufficient": false,
+      "note": "model answer had no valid citation; replaced with cited extract",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "521d74d7-fbdd-4572-83db-2cb5e2521c06",
+          "document_id": "afd360ef-01d4-4b77-a965-0c21fb419380",
+          "document_title": "Compensation Bands",
+          "heading_path": "Compensation Bands (restricted)",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "Compensation",
+          "source": "people-ops",
+          "snippet": "This document is confidential and lives in the private &quot;compensation&quot; space.\nIt is <mark>used</mark> by the benchmark to prove that restricted <mark>documents</mark> never appear in\nretrieval results for users without a grant.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": false,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 5221,
+      "usage": {
+        "prompt_tokens": 1000,
+        "completion_tokens": 46,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "aefcc8a6-d61f-4db5-8cfe-645e309c3930"
+    },
+    {
+      "id": "q16",
+      "question": "What is RETRY_LIMIT in the ingestion worker?",
+      "answer": "RETRY_LIMIT is 4. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "ac9b9fdb-3248-4401-8492-b0286eb3a8c1",
+          "document_id": "bbe4223d-3235-40ec-b89f-1e6266cd9455",
+          "document_title": "Retry Policy Worker",
+          "heading_path": "",
+          "page": null,
+          "page_to": null,
+          "line_from": 1,
+          "line_to": 25,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "&quot;&quot;&quot;Retry policy for background <mark>ingestion</mark> workers.\n\n<mark>The</mark> <mark>worker</mark> retries transient failures with exponential backoff and gives up\nafter a fixed number of attempts.\n&quot;&quot;&quot;\n\n<mark>RETRY_LIMIT</mark> = 4\nBACKOFF_BASE_SECONDS = 0.5\nBACKOFF_MAX_SECONDS = 8.0\n\nTRANSIENT_ERRORS = (&quot;TimeoutError&quot;, &quot;ConnectionResetError&quot;, &quot;RateLimited&quot;)\n\n\ndef backoff_delay(attempt: \u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 1134,
+      "usage": {
+        "prompt_tokens": 975,
+        "completion_tokens": 11,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "2283255e-ada5-4fc1-b688-92bdd06a7859"
+    },
+    {
+      "id": "q17",
+      "question": "What is the p95 latency of the search endpoint?",
+      "answer": "The search endpoint has a p95 latency objective of **800 milliseconds**. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "30c84074-7339-401e-87d4-b0beb7d4bc23",
+          "document_id": "8fbcd5a3-2c5f-446f-ae46-485454fb442b",
+          "document_title": "Operations Runbook",
+          "heading_path": "Operations Runbook > Service level objectives",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "<mark>The</mark> <mark>search</mark> <mark>endpoint</mark> has a <mark>p95</mark> <mark>latency</mark> objective of **800 milliseconds**. <mark>The</mark>\nchat <mark>endpoint</mark> has a <mark>p95</mark> objective of 6 seconds, because generation is slower\nthan retrieval. Ingestion jobs must finish within 10 minutes for files below\n25 MB.",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": false,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 11230,
+      "usage": {
+        "prompt_tokens": 745,
+        "completion_tokens": 22,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "e596048a-d61e-48d5-ae21-a4e28ef3375d"
+    },
+    {
+      "id": "q18",
+      "question": "Which hash is used to deduplicate uploads?",
+      "answer": "Every upload is hashed with SHA-256. [4]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 4,
+          "chunk_id": "5df64b04-2138-44ce-96b8-8d207cbe478f",
+          "document_id": "1147920f-522b-4a36-8571-156da1e36ba1",
+          "document_title": "Security Model",
+          "heading_path": "Security Model > Audit log",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "Security-relevant actions are written to an audit table with actor, action,\ntarget, detail and IP address. Logins, <mark>uploads</mark>, deletions, chat answers and\nevaluation runs are all recorded.",
+          "score": 0.997324
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 0,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 8840,
+      "usage": {
+        "prompt_tokens": 847,
+        "completion_tokens": 15,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "36e8343a-355b-449a-ac93-1c6a59bc7b24"
+    },
+    {
+      "id": "q19",
+      "question": "How many chunks are embedded in one batch?",
+      "answer": "Chunks are embedded in batches of **32** with the workspace's embedding model. [1]",
+      "mode": "llm",
+      "insufficient": false,
+      "note": "",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "365f16e1-32a7-413b-975b-633d88f8ad2b",
+          "document_id": "8b30024f-b42f-4e4c-989f-d43ad2af8c97",
+          "document_title": "Ingestion Pipeline",
+          "heading_path": "Ingestion Pipeline > Embeddings",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "<mark>Chunks</mark> <mark>are</mark> <mark>embedded</mark> in batches of **32** with the workspace&#x27;s embedding model.\nThe model id and dimension <mark>are</mark> recorded on the document, so retrieval can tell\nwhen the corpus was indexed with a different model. Changing the embedding\ndimension requires a migration and a full re-index; the API rejects dimension\nchanges rather than writing u\u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 2144,
+      "usage": {
+        "prompt_tokens": 989,
+        "completion_tokens": 21,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "9b7c4396-ef6a-48de-be79-45d438ec882a"
+    },
+    {
+      "id": "q20",
+      "question": "Who can read a private space?",
+      "answer": "A space is a named slice of the corpus. Public spaces are readable by every workspace member; a private space is readable only by the owner and by users with an explicit space grant [1]",
+      "mode": "extractive_fallback",
+      "insufficient": false,
+      "note": "model answer had no valid citation; replaced with cited extract",
+      "citations": [
+        {
+          "marker": 1,
+          "chunk_id": "4047e2af-8e89-447e-82c7-273138a58467",
+          "document_id": "1147920f-522b-4a36-8571-156da1e36ba1",
+          "document_title": "Security Model",
+          "heading_path": "Security Model > Spaces and sources",
+          "page": null,
+          "page_to": null,
+          "line_from": null,
+          "line_to": null,
+          "space": "General",
+          "source": "engineering-handbook",
+          "snippet": "A <mark>space</mark> is a named slice of the corpus. Public spaces are readable by every\nworkspace member; a <mark>private</mark> <mark>space</mark> is readable only by the owner and by users\nwith an explicit <mark>space</mark> grant. A source has an access scope of `workspace` or\n`restricted`. Restricted sources require an explicit source grant. Documents\nbelonging to a source that is not\u2026",
+          "score": 1.0
+        }
+      ],
+      "citations_total": 1,
+      "citations_correct": 1,
+      "term_match": true,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.5,
+      "latency_ms": 1741,
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 17,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "bcec0a02-21aa-4e16-8331-1621854cb707"
+    },
+    {
+      "id": "q21",
+      "question": "How many vacation days do employees get per year?",
+      "answer": "The indexed documents do not contain enough information to answer this question.",
+      "mode": "llm",
+      "insufficient": true,
+      "note": "",
+      "citations": [],
+      "citations_total": 0,
+      "citations_correct": 0,
+      "term_match": null,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 1969,
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 14,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "98ba5811-c5ae-40f1-8e14-4f570f2aac30"
+    },
+    {
+      "id": "q22",
+      "question": "What is the refund policy for annual plans?",
+      "answer": "The indexed documents do not contain enough information to answer this question.",
+      "mode": "insufficient",
+      "insufficient": true,
+      "note": "retrieved evidence covers only 25% of the question terms",
+      "citations": [],
+      "citations_total": 0,
+      "citations_correct": 0,
+      "term_match": null,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 32,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "00582981-a3e2-4da3-9157-279c783c5164"
+    },
+    {
+      "id": "q23",
+      "question": "Which cloud region hosts the primary database cluster?",
+      "answer": "The indexed documents do not contain enough information to answer this question.",
+      "mode": "llm",
+      "insufficient": true,
+      "note": "",
+      "citations": [],
+      "citations_total": 0,
+      "citations_correct": 0,
+      "term_match": null,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 12948,
+      "usage": {
+        "prompt_tokens": 909,
+        "completion_tokens": 14,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "bf85c504-63c0-44ed-a3b1-dd72ff19017a"
+    },
+    {
+      "id": "q24",
+      "question": "Who won the 2024 football World Cup?",
+      "answer": "The indexed documents do not contain enough information to answer this question.",
+      "mode": "insufficient",
+      "insufficient": true,
+      "note": "retrieved evidence covers only 0% of the question terms",
+      "citations": [],
+      "citations_total": 0,
+      "citations_correct": 0,
+      "term_match": null,
+      "refusal_ok": true,
+      "permission_leak": false,
+      "unsupported_rate": 0.0,
+      "latency_ms": 39,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "judge": null,
+      "trace_id": "32b8b1db-a681-425f-8f9d-dd2c139cebc0"
+    }
+  ],
+  "failed_checks": []
+}

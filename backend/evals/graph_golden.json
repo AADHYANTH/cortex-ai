@@ -1,0 +1,76 @@
+{
+  "name": "cortex-graph-golden-v1",
+  "description": "Labelled corpus for Phase 4 graph extraction: every gold relationship is stated explicitly in the text.",
+  "documents": [
+    {
+      "title": "Platform overview",
+      "filename": "platform.md",
+      "content": "# Platform overview\n\nCortex uses FastAPI and PostgreSQL.\nFastAPI depends on Pydantic for request validation.\nCortex uses SQLAlchemy for persistence.\nRetrieval uses pgvector for semantic search.\nThe ingestion pipeline uses PyMuPDF for PDF extraction.\nTree-sitter implements code parsing for TypeScript files.\nCortex contradicts Jarvis OS on graph storage.\nDocker Compose depends on Docker.\nThe knowledge graph is derived from Retrieval.\npostgres uses Redis for caching.\n"
+    },
+    {
+      "title": "Retrieval design",
+      "filename": "retrieval.md",
+      "content": "# Retrieval design\n\nRetrieval uses pgvector for semantic search.\nRAG implements Hybrid search over the index.\nRAG depends on Embeddings for ranking.\nCortex references Citations in every answer.\nLLM uses OpenAI for generation.\nHybrid search uses HNSW for approximate nearest neighbours.\n"
+    },
+    {
+      "title": "Security model",
+      "filename": "security.md",
+      "content": "# Security model\n\nJWT implements Authentication for every request.\nAuthentication depends on RBAC for authorization decisions.\nOAuth depends on JWT for token exchange.\nCortex uses OAuth for sign-in.\nRedis implements rate limiting for the API.\n"
+    }
+  ],
+  "private_document": {
+    "title": "Compensation",
+    "filename": "comp.md",
+    "content": "# Compensation\n\nSEC-42 depends on VaultDB in the private deployment.\nThe staff engineer base salary is 245000 USD per year.\n"
+  },
+  "nodes": [
+    {"name": "Cortex AI", "kind": "project"},
+    {"name": "Jarvis OS", "kind": "project"},
+    {"name": "FastAPI", "kind": "technology"},
+    {"name": "PostgreSQL", "kind": "technology"},
+    {"name": "Redis", "kind": "technology"},
+    {"name": "Docker", "kind": "technology"},
+    {"name": "Docker Compose", "kind": "technology"},
+    {"name": "JWT", "kind": "technology"},
+    {"name": "OAuth", "kind": "technology"},
+    {"name": "Authentication", "kind": "technology"},
+    {"name": "Authorization", "kind": "technology"},
+    {"name": "RBAC", "kind": "technology"},
+    {"name": "TypeScript", "kind": "language"},
+    {"name": "Pydantic", "kind": "library"},
+    {"name": "SQLAlchemy", "kind": "library"},
+    {"name": "pgvector", "kind": "library"},
+    {"name": "PyMuPDF", "kind": "library"},
+    {"name": "Tree-sitter", "kind": "library"},
+    {"name": "Retrieval", "kind": "research_concept"},
+    {"name": "Hybrid search", "kind": "research_concept"},
+    {"name": "HNSW", "kind": "research_concept"},
+    {"name": "RAG", "kind": "research_concept"},
+    {"name": "Embeddings", "kind": "research_concept"},
+    {"name": "Citations", "kind": "research_concept"},
+    {"name": "LLM", "kind": "research_concept"},
+    {"name": "Knowledge graph", "kind": "research_concept"},
+    {"name": "Rate limiting", "kind": "research_concept"},
+    {"name": "OpenAI", "kind": "named_entity"}
+  ],
+  "relations": [
+    {"source": "Cortex AI", "target": "FastAPI", "relation": "uses_technology"},
+    {"source": "FastAPI", "target": "Pydantic", "relation": "depends_on"},
+    {"source": "Cortex AI", "target": "SQLAlchemy", "relation": "uses_technology"},
+    {"source": "Retrieval", "target": "pgvector", "relation": "uses_technology"},
+    {"source": "Cortex AI", "target": "Jarvis OS", "relation": "contradicts"},
+    {"source": "Docker Compose", "target": "Docker", "relation": "depends_on"},
+    {"source": "Knowledge graph", "target": "Retrieval", "relation": "derived_from"},
+    {"source": "PostgreSQL", "target": "Redis", "relation": "uses_technology"},
+    {"source": "RAG", "target": "Hybrid search", "relation": "implements"},
+    {"source": "RAG", "target": "Embeddings", "relation": "depends_on"},
+    {"source": "Cortex AI", "target": "Citations", "relation": "references"},
+    {"source": "LLM", "target": "OpenAI", "relation": "uses_technology"},
+    {"source": "Hybrid search", "target": "HNSW", "relation": "uses_technology"},
+    {"source": "JWT", "target": "Authentication", "relation": "implements"},
+    {"source": "Authentication", "target": "RBAC", "relation": "depends_on"},
+    {"source": "OAuth", "target": "JWT", "relation": "depends_on"},
+    {"source": "Cortex AI", "target": "OAuth", "relation": "uses_technology"},
+    {"source": "Redis", "target": "Rate limiting", "relation": "implements"}
+  ]
+}

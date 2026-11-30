@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/storage/
+
+# Node
+node_modules/
+.next/
+.next-*/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Runtime data
+backups/
+dump.rdb
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
