@@ -29,11 +29,20 @@ class Settings(BaseSettings):
     login_max_failures: int = 5
     login_lockout_seconds: int = 900
 
+    # Per-user budgets for the endpoints that spend model tokens. Counted with
+    # the same fixed-window store as auth limits (Redis when configured).
+    rate_limit_ai_per_minute: int = 30
+    ai_daily_request_limit: int = 500
+
     # Observability. JSON lines are the production default; set LOG_JSON=false
     # for readable local output.
     log_json: bool = True
     log_level: str = "INFO"
     metrics_enabled: bool = True
+    # Error tracking is off until a DSN is configured; no code path needs it to run.
+    sentry_dsn: str = ""
+    sentry_traces_sample_rate: float = 0.0
+    sentry_environment: str = ""
 
     # Background work. When WORKER_EXTERNAL is true the API only enqueues and a
     # separate worker process (scripts/worker.py) executes jobs.

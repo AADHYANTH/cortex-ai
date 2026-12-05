@@ -22,14 +22,15 @@ your sources with exact citations.
 ## Quick start
 
 ```bash
-cp .env.example .env                       # set SECRET_KEY for anything but dev
-python3 -m pip install -r backend/requirements.txt
-createdb cortex && psql -d cortex -c 'CREATE EXTENSION IF NOT EXISTS vector'
-cd backend && python3 -m alembic upgrade head
-python3 -m uvicorn app.main:app --port 8000 # API docs at /docs
-
-cd .. && npm install && npm run dev        # console at http://localhost:3000
+cp .env.example .env      # set SECRET_KEY for anything but dev
+make dev                  # database, cache, migrations, API and web
 ```
+
+`make dev` runs `scripts/dev-up.sh`: it starts Postgres and Redis if they are
+not running, applies migrations, waits for `/api/v1/healthz`, then serves the
+API on `:8000` and the console on `:3000`. Run the steps by hand if you prefer:
+`pip install -r backend/requirements.txt`, `alembic upgrade head`, then
+`uvicorn app.main:app` and `npm run dev`.
 
 The worker process (`python3 backend/scripts/worker.py`) executes background
 jobs when `WORKER_EXTERNAL=true`; without it the API runs them in-process.
@@ -37,13 +38,16 @@ jobs when `WORKER_EXTERNAL=true`; without it the API runs them in-process.
 ## Verification
 
 ```bash
-cd backend && python3 -m pytest tests -q          # 145 tests, isolated cortex_test
-python3 -m ruff check app scripts tests sdk
-python3 scripts/e2e_phase8.py                     # scenarios A–I, 46 checks
-python3 scripts/benchmark_phase8.py               # performance table
-python3 scripts/verify_deployment_phase8.py       # scenario J
-cd .. && npx tsc --noEmit && npx eslint . --max-warnings=0 && npm run build
+make test          # backend suite + coverage gate (≥75%)
+make lint          # ruff check/format + eslint
+make typecheck     # tsc --noEmit
+make build         # production Next.js build
+make e2e           # Playwright: auth, navigation, upload, search, chat
 ```
+
+`python3 backend/scripts/e2e_phase8.py`, `benchmark_phase8.py` and
+`verify_deployment_phase8.py` remain for the Phase 8 acceptance scenarios, and
+`loadtest/search.js` is the k6 load baseline (`k6 run loadtest/search.js`).
 
 ## Documentation
 

@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_session
+from app.core.ratelimit import ai_budget_retry
 from app.core.security import decode_token
 from app.models import User, Workspace, WorkspaceMember
 from app.services.session_tokens import is_revoked
@@ -71,6 +72,20 @@ async def get_workspace(
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 CurrentWorkspace = Annotated[Workspace, Depends(get_workspace)]
+
+
+async def enforce_ai_budget(user: CurrentUser) -> None:
+    """Reject the request with 429 once the user's per-minute or daily AI budget is spent."""
+    retry_after = await ai_budget_retry(str(user.id))
+    if retry_after:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "AI request budget exceeded. Try again shortly.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+AIBudget = Annotated[None, Depends(enforce_ai_budget)]
 
 
 def client_ip(request: Request) -> str:

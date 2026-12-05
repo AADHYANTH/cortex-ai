@@ -112,3 +112,16 @@ async def close() -> None:
             await _redis_client.aclose()
         finally:
             _redis_client = None
+
+
+async def ai_budget_retry(identifier: str) -> int:
+    """Count one AI request for ``identifier`` and return Retry-After when over budget."""
+    settings = get_settings()
+    for bucket, limit, window in (
+        ("ai-minute", settings.rate_limit_ai_per_minute, 60),
+        ("ai-day", settings.ai_daily_request_limit, 86_400),
+    ):
+        retry_after = await throttle(bucket, identifier, limit, window)
+        if retry_after:
+            return retry_after
+    return 0

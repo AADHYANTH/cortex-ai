@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select
 from sqlalchemy.orm import aliased
 
-from app.api.deps import CurrentUser, CurrentWorkspace, SessionDep
+from app.api.deps import AIBudget, CurrentUser, CurrentWorkspace, SessionDep
 from app.models import (
     REPORT_TEMPLATES,
     RESEARCH_STAGE_KEYS,
@@ -97,6 +97,7 @@ async def create_project(
     session: SessionDep,
     user: CurrentUser,
     workspace: CurrentWorkspace,
+    _budget: AIBudget,
 ) -> dict:
     template = _template(payload.template)
     project = ResearchProject(
@@ -224,6 +225,7 @@ async def start_run(
     session: SessionDep,
     user: CurrentUser,
     workspace: CurrentWorkspace,
+    _budget: AIBudget,
 ) -> dict:
     project = await _project(session, project_id, user, workspace)
     template = _template(payload.template or project.template)

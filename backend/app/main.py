@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from app.api.routes import (
     auth,
     chat,
+    client_errors,
     documents,
     evals,
     external,
@@ -33,6 +34,17 @@ from app.services.research import runner as research_runner
 settings = get_settings()
 configure_logging(settings.log_level, settings.log_json)
 logger = logging.getLogger("cortex")
+
+if settings.sentry_dsn:
+    import sentry_sdk
+
+    sentry_sdk.init(
+        dsn=settings.sentry_dsn,
+        environment=settings.sentry_environment or settings.app_env,
+        traces_sample_rate=settings.sentry_traces_sample_rate,
+        send_default_pii=False,
+    )
+    logger.info("Sentry error tracking enabled")
 
 
 @asynccontextmanager
@@ -75,8 +87,9 @@ app = FastAPI(
         "Personal knowledge intelligence: ingest approved sources, index them with hybrid "
         "retrieval, and answer with validated citations."
     ),
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
+    docs_url=None if settings.is_production else "/api/docs",
+    redoc_url=None,
+    openapi_url=None if settings.is_production else "/api/openapi.json",
     lifespan=lifespan,
 )
 
@@ -109,6 +122,7 @@ async def unhandled_exception(request: Request, exc: Exception):
 
 prefix = settings.api_prefix
 app.include_router(health.router, prefix=prefix)
+app.include_router(client_errors.router, prefix=prefix)
 app.include_router(auth.router, prefix=prefix)
 app.include_router(documents.router, prefix=prefix)
 app.include_router(search.router, prefix=prefix)

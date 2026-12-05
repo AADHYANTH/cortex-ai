@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from app.api.deps import SessionDep
+from app.core.ratelimit import ai_budget_retry
 from app.models import CodeSymbol, Document, IntegrationTask, ResearchProject, ResearchRun
 from app.services import integration_tasks as tasks
 from app.services import memory as memory_service
@@ -159,6 +160,13 @@ async def external_health(request: Request, session: SessionDep) -> dict:
 @router.post("/ask")
 async def external_ask(payload: AskIn, request: Request, session: SessionDep) -> dict:
     context = await _context(request, session)
+    retry_after = await ai_budget_retry(f"token:{context.token.id}")
+    if retry_after:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "AI request budget exceeded. Try again shortly.",
+            headers={"Retry-After": str(retry_after)},
+        )
     status_code, error_category = 200, ""
     try:
         require_scope(context, "ask:read")
@@ -203,6 +211,13 @@ async def external_ask(payload: AskIn, request: Request, session: SessionDep) ->
 @router.post("/research/tasks", status_code=status.HTTP_202_ACCEPTED)
 async def create_research_task(payload: ResearchIn, request: Request, session: SessionDep) -> dict:
     context = await _context(request, session)
+    retry_after = await ai_budget_retry(f"token:{context.token.id}")
+    if retry_after:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "AI request budget exceeded. Try again shortly.",
+            headers={"Retry-After": str(retry_after)},
+        )
     status_code, error_category = 202, ""
     try:
         require_scope(context, "research:write")

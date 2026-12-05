@@ -19,6 +19,8 @@ os.environ.setdefault("EMBEDDING_PROVIDER", "local")
 os.environ.setdefault("LLM_BASE_URL", "")
 os.environ.setdefault("LLM_MODEL", "")
 os.environ.setdefault("RATE_LIMIT_AUTH_PER_MINUTE", "10000")
+os.environ.setdefault("RATE_LIMIT_AI_PER_MINUTE", "10000")
+os.environ.setdefault("AI_DAILY_REQUEST_LIMIT", "100000")
 
 from alembic.config import Config  # noqa: E402
 from httpx import ASGITransport, AsyncClient  # noqa: E402

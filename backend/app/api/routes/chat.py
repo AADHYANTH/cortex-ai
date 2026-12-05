@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import delete, select
 
-from app.api.deps import CurrentUser, CurrentWorkspace, SessionDep, client_ip
+from app.api.deps import AIBudget, CurrentUser, CurrentWorkspace, SessionDep, client_ip
 from app.models import Conversation, Message
 from app.schemas import (
     ChatRequest,
@@ -165,6 +165,7 @@ async def chat(
     workspace: CurrentWorkspace,
     user: CurrentUser,
     session: SessionDep,
+    _budget: AIBudget,
 ):
     started = time.perf_counter()
     conversation = await _resolve_conversation(session, workspace, user, body)
@@ -237,6 +238,7 @@ async def chat_stream(
     workspace: CurrentWorkspace,
     user: CurrentUser,
     session: SessionDep,
+    _budget: AIBudget,
 ):
     conversation = await _resolve_conversation(session, workspace, user, body)
     history = await rag.load_history(session, conversation.id)
